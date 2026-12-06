@@ -169,7 +169,7 @@ fun center(s: str, w: int) -> str {
     if d <= 0 {
         return s
     }
-    let left = d / 2
+    let left = d div 2
     return " ".repeat(left).concat(s).concat(" ".repeat(d - left))
 }
 
