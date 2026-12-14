@@ -4,17 +4,17 @@
 
 Display width for terminal text, in pure Raven.
 
-A String's `length()` counts UTF-8 bytes, and that number lies the moment
+A string's `len()` counts characters, and that number still lies the moment
 text leaves ASCII: CJK characters render two columns wide, combining marks
 render zero, and ANSI color codes render nothing at all. Line up columns by
-byte count and your tables drift. wingspan counts what the terminal actually
+character count and your tables drift. wingspan counts what the terminal actually
 draws.
 
 ## Install
 
 ```toml
 [dependencies]
-"github.com/martian56/wingspan" = "v0.3.0"
+"github.com/martian56/wingspan" = "v0.4.0"
 ```
 
 ## Usage
@@ -51,8 +51,8 @@ pad_right("名前", 8)    // "名前    " (padded to 8 columns, not 8 bytes)
 Walking a string character by character:
 
 ```rust
-let i = 0
-while i < s.length() {
+var i = 0
+while i < s.byte_len() {
     let c = decode(s, i)
     // use c.cp and c.width
     i = i + c.size
