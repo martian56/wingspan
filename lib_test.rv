@@ -77,7 +77,7 @@ fun test_decode_past_end() {
 
 fun test_decode_truncated_sequence() {
     // The first two bytes of a three byte character decode as U+FFFD.
-    let broken = "你".substring(0, 2)
+    let broken = "你".byte_slice(0, 2)
     let c = decode(broken, 0)
     assert_eq_int(c.cp, 65533)
     assert_eq_int(c.size, 1)
