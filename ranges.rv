@@ -4,7 +4,7 @@
 // README says what is left out.
 
 // True when the codepoint takes two terminal columns.
-fun _is_wide(cp: int) -> bool {
+fun is_wide_cp(cp: int) -> bool {
     if cp < 4352 {
         return false
     }
@@ -97,7 +97,7 @@ fun _is_wide(cp: int) -> bool {
 
 // True when the codepoint occupies no column of its own: combining marks,
 // zero width spaces and joiners, variation selectors, and the BOM.
-fun _is_zero(cp: int) -> bool {
+fun is_zero_cp(cp: int) -> bool {
     if cp < 768 {
         return false
     }

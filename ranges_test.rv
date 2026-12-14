@@ -1,29 +1,29 @@
 from std.test import assert_true, assert_false
-from "./ranges" import _is_wide, _is_zero
+from "./ranges" import is_wide_cp, is_zero_cp
 
 fun test_wide_blocks() {
-    assert_true(_is_wide(19968))
-    assert_true(_is_wide(65281))
-    assert_true(_is_wide(44032))
-    assert_true(_is_wide(127744))
+    assert_true(is_wide_cp(19968))
+    assert_true(is_wide_cp(65281))
+    assert_true(is_wide_cp(44032))
+    assert_true(is_wide_cp(127744))
 }
 
 fun test_not_wide() {
-    assert_false(_is_wide(65))
-    assert_false(_is_wide(12351))
-    assert_false(_is_wide(1114111))
+    assert_false(is_wide_cp(65))
+    assert_false(is_wide_cp(12351))
+    assert_false(is_wide_cp(1114111))
 }
 
 fun test_zero_blocks() {
-    assert_true(_is_zero(769))
-    assert_true(_is_zero(8203))
-    assert_true(_is_zero(65039))
-    assert_true(_is_zero(65279))
+    assert_true(is_zero_cp(769))
+    assert_true(is_zero_cp(8203))
+    assert_true(is_zero_cp(65039))
+    assert_true(is_zero_cp(65279))
 }
 
 fun test_not_zero() {
-    assert_false(_is_zero(65))
-    assert_false(_is_zero(19968))
+    assert_false(is_zero_cp(65))
+    assert_false(is_zero_cp(19968))
     // Thai vowels that occupy their own cell stay width one.
-    assert_false(_is_zero(3634))
+    assert_false(is_zero_cp(3634))
 }
