@@ -12,7 +12,7 @@
 // terminal actually draws.
 
 import std.string
-from "./ranges" import _is_wide, _is_zero
+from "./ranges" import is_wide_cp, is_zero_cp
 
 // One decoded character: its codepoint, its size in bytes, and how many
 // terminal columns it takes.
@@ -82,10 +82,10 @@ fun char_width(cp: int) -> int {
     if cp >= 127 and cp < 160 {
         return 0
     }
-    if _is_zero(cp) {
+    if is_zero_cp(cp) {
         return 0
     }
-    if _is_wide(cp) {
+    if is_wide_cp(cp) {
         return 2
     }
     return 1
