@@ -14,7 +14,7 @@ draws.
 
 ```toml
 [dependencies]
-"github.com/martian56/wingspan" = "v0.7.0"
+"github.com/martian56/wingspan" = "v0.8.0"
 ```
 
 ## Usage
